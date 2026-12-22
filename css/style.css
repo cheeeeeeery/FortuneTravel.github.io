@@ -835,6 +835,12 @@ main.about {
 
 /* ───────── Responsive ───────── */
 @media (max-width: 820px) {
+  .scroll-hint {
+    color: #000;
+  }
+  .scroll-hint::before {
+    background: #000;
+  }
   .stats,
   .cta-contact,
   .footer-main,
