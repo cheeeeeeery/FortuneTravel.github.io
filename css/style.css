@@ -997,3 +997,10 @@ main.about {
   color: #c0392b;
   line-height: 1;
 }
+
+.news-row.pinned {
+  background: rgba(0, 0, 0, 0.07);
+  margin: 0 -10px;
+  padding-left: 10px;
+  padding-right: 10px;
+}

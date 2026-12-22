@@ -85,7 +85,7 @@
   }
 
   function rowEl(it) {
-    var a = el(it.file ? "a" : "div", "news-row");
+    var a = el(it.file ? "a" : "div", "news-row" + (it.isPin ? " pinned" : ""));
     if (it.file) {
       a.href = DOCS_DIR + encodeURIComponent(it.file);
       a.target = "_blank";
