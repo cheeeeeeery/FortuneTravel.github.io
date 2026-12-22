@@ -92,7 +92,17 @@
       a.rel = "noopener";
     }
     a.appendChild(el("span", "d", it.date.text));
-    a.appendChild(el("span", "t", it.title));
+    var t = el("span", "t");
+    if (it.isPin) {
+      var pin = el("span", "pin-icon");
+      pin.setAttribute("title", "釘選");
+      pin.setAttribute("aria-label", "釘選");
+      pin.innerHTML =
+        '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M16 3l5 5-2 .5-3.5 3.5.5 4-2 2-3.5-3.5L5 21l-2-2 5.5-6L5 9.5l2-2 4 .5L14.5 4.5z"/></svg>';
+      t.appendChild(pin);
+    }
+    t.appendChild(document.createTextNode(it.title));
+    a.appendChild(t);
     var tags = el("span", "tags");
     it.tags.forEach(function (t) {
       var span = el("span", "tag", t);
@@ -171,6 +181,9 @@
           return it.pinned;
         })
         .slice(0, 3);
+      pins.forEach(function (it) {
+        it.isPin = true;
+      });
       items = pins.concat(
         items.filter(function (it) {
           return pins.indexOf(it) < 0;
