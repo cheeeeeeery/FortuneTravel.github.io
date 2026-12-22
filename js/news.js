@@ -139,6 +139,9 @@
         t: head.indexOf("標題"),
         g: head.indexOf("標籤"),
         f: head.indexOf("檔案名稱"),
+        p: head.findIndex(function (h) {
+          return h.indexOf("釘選") === 0; // 「釘選」或「釘選(最多三個)」都可以
+        }),
       };
       var items = [];
       rows.forEach(function (r) {
@@ -155,11 +158,24 @@
             })
             .filter(Boolean),
           file: (r[ix.f] || "").trim(),
+          pinned:
+            ix.p >= 0 && /^(true|1|是|v|✓|✔)$/i.test((r[ix.p] || "").trim()),
         });
       });
       items.sort(function (a, b) {
         return a.date.text < b.date.text ? 1 : -1;
       });
+      // 釘選（最多 3 則，取日期最新的）排在最前面，其餘照日期排序
+      var pins = items
+        .filter(function (it) {
+          return it.pinned;
+        })
+        .slice(0, 3);
+      items = pins.concat(
+        items.filter(function (it) {
+          return pins.indexOf(it) < 0;
+        }),
+      );
 
       if (select) {
         var years = [];
