@@ -989,3 +989,11 @@ main.about {
   font-size: clamp(11px, 0.95vw, 15px);
   color: #333;
 }
+
+.news-row .pin-icon {
+  display: inline-block;
+  vertical-align: -0.12em;
+  margin-right: 6px;
+  color: #c0392b;
+  line-height: 1;
+}
