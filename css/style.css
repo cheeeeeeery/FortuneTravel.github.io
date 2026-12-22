@@ -381,6 +381,9 @@ ul {
   height: auto;
   opacity: 0.95;
   pointer-events: none;
+  /* 上方透明、往下漸漸變實 */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 60%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 60%);
 }
 .scroll-hint {
   position: absolute;
@@ -1003,4 +1006,139 @@ main.about {
   margin: 0 -10px;
   padding-left: 10px;
   padding-right: 10px;
+}
+
+/* Cooperation page: flow */
+.flow {
+  background: var(--bg);
+  padding: 0 var(--pad) clamp(50px, 6vw, 110px);
+}
+.flow h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(24px, 3vw, 50px);
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 500;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.flow h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1.5px solid #333;
+}
+.flow img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.flow-steps {
+  --gap: clamp(16px, 2vw, 32px);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--gap);
+}
+.flow-step {
+  position: relative;
+  padding-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.flow-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #111;
+}
+.flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 20px;
+  right: calc(-1 * var(--gap) + 8px);
+  border-top: 2px dashed #888;
+}
+/* STEP 2 之後的連線是實線 */
+.flow-step:nth-child(n + 2):not(:last-child)::after {
+  border-top: 2px solid #888;
+}
+.step-no {
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.step-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #cfcfcf;
+  margin-bottom: 14px;
+}
+.flow-step h3 {
+  font-size: clamp(15px, 1.3vw, 21px);
+  font-weight: 700;
+  color: #3a5a9e;
+  margin-bottom: 8px;
+}
+.flow-step p {
+  font-size: clamp(12px, 0.95vw, 15px);
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 16px;
+}
+.flow-step .btn {
+  margin-top: auto;
+  min-width: 0;
+  padding: 8px 22px;
+}
+.flow-nav {
+  display: none;
+}
+@media (max-width: 820px) {
+  .flow-steps {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .flow-steps::-webkit-scrollbar {
+    display: none;
+  }
+  .flow-step {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+  .flow-nav {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .flow-nav button {
+    width: 56px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 1.5px solid #111;
+    border-radius: 18px;
+    color: #111;
+    cursor: pointer;
+  }
+  .flow-nav button svg {
+    width: 30px;
+    height: 10px;
+  }
+  .flow-nav button:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
 }
