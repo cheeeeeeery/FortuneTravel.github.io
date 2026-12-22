@@ -28,3 +28,20 @@
     io.observe(el);
   });
 })();
+
+/* ── 固定頁首：捲動後變白底、換深色 logo ── */
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  var img = header.querySelector('.logo-image');
+  var original = img ? img.getAttribute('src') : '';
+  var scrolledSrc = 'images/logo/%E5%A4%A9%E6%84%8F2.png';
+  if (img) new Image().src = scrolledSrc; // 預先載入，切換時不閃
+  function update() {
+    var on = window.scrollY > 10;
+    header.classList.toggle('scrolled', on);
+    if (img) img.setAttribute('src', on ? scrolledSrc : original);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();

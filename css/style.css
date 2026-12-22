@@ -44,7 +44,7 @@ ul {
 
 /* ───────── Header ───────── */
 .site-header {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -53,6 +53,28 @@ ul {
   align-items: flex-start;
   justify-content: space-between;
   padding: 22px var(--pad);
+  transition:
+    background 0.3s ease,
+    padding 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.site-header .logo-image {
+  transition:
+    width 0.3s ease,
+    max-height 0.3s ease;
+}
+.site-header.scrolled {
+  align-items: center;
+  padding: 10px var(--pad);
+  background: #fff;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.08);
+}
+.site-header.scrolled .logo-image {
+  width: clamp(140px, 16vw, 240px);
+  max-height: 56px;
+}
+.site-header.scrolled .hamburger span {
+  background: #111;
 }
 .logo {
   display: flex;
@@ -554,8 +576,9 @@ main.about {
   position: relative;
   overflow: hidden;
 }
-.about .site-header {
-  position: relative;
+main.about {
+  /* 頁首固定後，內容要讓出頁首原本的高度 */
+  padding-top: calc(min(92px, 0.278 * clamp(180px, 24vw, 360px)) + 44px);
 }
 .about-body {
   position: relative;
